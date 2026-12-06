@@ -1,0 +1,27 @@
+name: Android Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 11 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: pnpm install
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec cap sync android
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          GF_VERSION_CODE=$((30000 + ${{ github.run_number }})) GF_VERSION_NAME=5.0.${{ github.run_number }} ./gradlew assembleDebug
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug-latest
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          prerelease: true

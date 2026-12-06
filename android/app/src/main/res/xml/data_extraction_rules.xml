@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: Google backup and phone-to-phone transfer include the ledger, so a reinstall or a new phone
+     can bring the data back. Covers the Room database (full ledger copy + automatic tracking), settings,
+     the automatic JSON backups in files/backups, and the WebView storage. Cache is never included. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <include domain="file" path="." />
+        <include domain="root" path="app_webview" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <include domain="file" path="." />
+        <include domain="root" path="app_webview" />
+    </device-transfer>
+</data-extraction-rules>
